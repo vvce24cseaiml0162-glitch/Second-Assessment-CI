@@ -31,7 +31,7 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube-Local') {
-                    bat 'mvn sonar:sonar -Dsonar.projectKey=Second-Assessment-CI -Dsonar.projectName="Second-Assessment-CI"'
+                    bat 'mvn sonar:sonar -Dsonar.projectKey=Second-Assessment-CI -Dsonar.projectName="Second-Assessment-CI" -Dsonar.host.url=%SONAR_HOST_URL% -Dsonar.token=%SONAR_AUTH_TOKEN%'
                 }
             }
         }
